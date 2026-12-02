@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta name="espada-revision" content="20261127-grid">
+<meta name="espada-revision" content="20261202-meeting">
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20261127-grid"></script>
-<link rel="stylesheet" href="assets/demo.css?v=20261127-grid">
-<script src="assets/demo.js?v=20261127-grid" defer></script>
+<script src="./support.js?v=20261202-meeting"></script>
+<link rel="stylesheet" href="assets/demo.css?v=20261202-meeting">
+<script src="assets/demo.js?v=20261202-meeting" defer></script>
 </head>
 <body>
 <template data-dc-source><x-dc>
@@ -18,11 +18,80 @@
 @font-face{font-family:TildaSans;src:url("assets/fonts/TildaSans-Semibold.woff2") format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:TildaSans;src:url("assets/fonts/TildaSans-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:TildaSans;src:url("assets/fonts/TildaSans-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Roboto;src:url("assets/fonts/Roboto-Cyrillic.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Roboto;src:url("assets/fonts/Roboto-Latin.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 a{color:#00AD9F;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
 input,textarea,select{font-family:inherit}
+.espada-form__input{display:contents}
+.espada-form--meeting form{gap:20px}
+.espada-form--meeting .espada-form__field{gap:0}
+.espada-form--meeting .espada-form__field-name{line-height:19px;padding-bottom:5px}
+.espada-form--meeting .espada-form__field input{
+  height:40px;padding:0 var(--meeting-input-pad,20px);
+  font:300 var(--meeting-input-size,14px) Roboto,Arial,sans-serif
+}
+.espada-form--meeting input::placeholder{color:rgb(255 255 255 / 50%);opacity:1}
+.espada-form__input--meeting-phone{display:block;position:relative}
+.espada-form--meeting .espada-form__input--meeting-phone input{padding-left:var(--meeting-phone-offset,61px)}
+.espada-form--meeting .espada-form__input--meeting-phone input:placeholder-shown{padding-left:var(--meeting-mask-offset,82px)}
+.espada-form__country,.espada-form__country-code{
+  position:absolute;top:50%;transform:translateY(-50%);pointer-events:none
+}
+.espada-form__country{left:var(--meeting-input-pad,20px);display:flex;align-items:center;gap:6px}
+.espada-form__country::before{
+  content:"";width:var(--meeting-flag-width,18px);height:var(--meeting-flag-height,13px);border-radius:1px;
+  background:linear-gradient(to bottom,#fff 0 33.33%,#0039a6 33.33% 66.66%,#d52b1e 66.66%)
+}
+.espada-form__country::after{
+  content:"";border:4px solid transparent;border-top-color:rgb(255 255 255 / 60%);border-bottom:0
+}
+.espada-form__country-code{
+  left:var(--meeting-phone-offset,61px);display:none;
+  font:300 var(--meeting-input-size,14px) Roboto,Arial,sans-serif;color:#fff
+}
+.espada-form__input--meeting-phone input:placeholder-shown ~ .espada-form__country-code{display:block}
+.espada-form--meeting .espada-form__consent{
+  min-height:35.2px;gap:var(--meeting-consent-gap,9px);padding-left:var(--meeting-consent-inset,5px)
+}
+.espada-form--meeting .espada-form__consent > span{padding-top:2px}
+.espada-form.espada-form--meeting input[type=checkbox]{
+  appearance:none;width:var(--meeting-check-size,20px);height:var(--meeting-check-size,20px);
+  flex:0 0 var(--meeting-check-size,20px);margin:0;display:grid;place-items:center;
+  border:2px solid rgb(1 173 159 / 65%);border-radius:0
+}
+.espada-form--meeting input[type=checkbox]:checked{background:var(--c-meeting);color:#fff;border-color:var(--c-meeting)}
+.espada-form--meeting input[type=checkbox]:checked::before{content:"✓";font:700 13px/1 TildaSans,Arial,sans-serif}
+.espada-form--meeting .espada-form__consent a:not([data-button-link]):hover{text-decoration:underline}
+.espada-form.espada-form--meeting .espada-form__meeting-submit{
+  align-self:flex-start;width:200px;min-height:40px;padding:8px 12px;border:0;border-radius:8px;
+  background:var(--c-meeting);color:#fff;font:700 14px/1.3 TildaSans,Arial,sans-serif;
+  transition:background .2s
+}
+.espada-form.espada-form--meeting .espada-form__meeting-submit:hover{background:var(--c-brand-dark)}
+@media (width < 980px){
+  .espada-form--meeting{
+    --meeting-input-pad:clamp(20px,6.25vw,24px);
+    --meeting-input-size:clamp(10px,3.125vw,12px);
+    --meeting-flag-width:clamp(18px,5.625vw,22px);
+    --meeting-flag-height:clamp(13px,4.0625vw,16px);
+    --meeting-phone-offset:clamp(61px,19.06vw,74px);
+    --meeting-mask-offset:clamp(78px,23.75vw,93px);
+    --meeting-check-size:clamp(20px,6.25vw,24px);
+    --meeting-consent-gap:clamp(9px,2.8125vw,11px);
+    --meeting-consent-inset:clamp(5px,1.5625vw,6px);
+    --meeting-consent-size:clamp(14px,4.375vw,17px);
+    --meeting-consent-lines:1.35
+  }
+  .espada-form--meeting form{gap:clamp(20px,6.25vw,25px)}
+  .espada-form--meeting .espada-form__field input{height:clamp(44px,12.5vw,50px)}
+  .espada-form--meeting .espada-form__consent{min-height:44px}
+  .espada-form.espada-form--meeting .espada-form__meeting-submit{
+    align-self:center;width:clamp(150px,46.875vw,200px);min-height:44px;font-size:clamp(10px,3.125vw,14px)
+  }
+}
 </style>
 </helmet>
 
@@ -71,15 +140,15 @@ input,textarea,select{font-family:inherit}
   </sc-if>
 
   <sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}">
-    <form data-lead-type="{{ leadType }}" noValidate="{{ yes }}" onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:14px">
+    <form data-lead-type="{{ leadType }}" noValidate="{{ yes }}" onSubmit="{{ submit }}" style="{{ formCss }}">
 
       <sc-if value="{{ topError }}" hint-placeholder-val="{{ false }}">
         <div style="background:#fdecea;border-left:3px solid #c0392b;padding:12px 14px;font-size:12px;line-height:1.5;color:#a5301f">{{ topError }}</div>
       </sc-if>
 
       <sc-for list="{{ fields }}" as="f" hint-placeholder-count="2">
-        <label style="display:flex;flex-direction:column;gap:6px">
-          <span style="{{ f.labelCss }}">{{ f.label }}</span>
+        <label class="espada-form__field" style="{{ fieldCss }}">
+          <span class="espada-form__field-name" style="{{ f.labelCss }}">{{ f.label }}</span>
           <sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}">
             <select name="{{ f.key }}" value="{{ f.value }}" onChange="{{ f.change }}" style="{{ f.inputCss }}">
               <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4">
@@ -88,7 +157,13 @@ input,textarea,select{font-family:inherit}
             </select>
           </sc-if>
           <sc-if value="{{ f.isText }}" hint-placeholder-val="{{ true }}">
-            <input type="{{ f.type }}" name="{{ f.key }}" value="{{ f.value }}" placeholder="{{ f.placeholder }}" onChange="{{ f.change }}" style="{{ f.inputCss }}" style-focus="border-color:#00AD9F" />
+            <span class="{{ f.controlClass }}">
+              <input type="{{ f.type }}" name="{{ f.key }}" value="{{ f.value }}" placeholder="{{ f.placeholder }}" onChange="{{ f.change }}" style="{{ f.inputCss }}" style-focus="border-color:#00AD9F" />
+              <sc-if value="{{ f.isMeetingPhone }}">
+                <span class="espada-form__country" aria-hidden="true"></span>
+                <span class="espada-form__country-code" aria-hidden="true">+7</span>
+              </sc-if>
+            </span>
           </sc-if>
           <sc-if value="{{ f.error }}" hint-placeholder-val="{{ false }}">
             <span style="font-size:11px;line-height:1.4;color:#c0392b">{{ f.error }}</span>
@@ -98,8 +173,8 @@ input,textarea,select{font-family:inherit}
 
       <sc-if value="{{ hasConsent }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;flex-direction:column;gap:5px">
-          <label style="display:flex;gap:9px;align-items:flex-start;min-height:44px;cursor:pointer">
-            <input type="checkbox" aria-label="Согласие на обработку персональных данных" name="consent" checked="{{ consentChecked }}" onChange="{{ toggleConsent }}" style="width:17px;height:17px;flex:0 0 17px;margin:2px 0 0;accent-color:#00AD9F;cursor:pointer" />
+          <label class="espada-form__consent" style="{{ consentLabelCss }}">
+            <input type="checkbox" aria-label="Согласие на обработку персональных данных" name="consent" checked="{{ consentChecked }}" onChange="{{ toggleConsent }}" style="{{ checkboxCss }}" />
             <span style="{{ consentCss }}">Я даю <a href="/soglasie-na-obrabotku/" style="{{ linkCss }}">согласие на обработку моих персональных данных</a> в соответствии с <a href="/politika-konfidencialnosti/" style="{{ linkCss }}">Политикой конфиденциальности</a></span>
           </label>
           <sc-if value="{{ consentError }}" hint-placeholder-val="{{ false }}">
@@ -108,7 +183,7 @@ input,textarea,select{font-family:inherit}
         </div>
       </sc-if>
 
-      <button type="submit" style="{{ btnCss }}" style-hover="background:#026B63;color:#fff">{{ cta }}</button>
+      <button class="{{ buttonClass }}" type="submit" style="{{ btnCss }}" style-hover="background:#026B63;color:#fff">{{ cta }}</button>
 
       <sc-if value="{{ consentNote }}" hint-placeholder-val="{{ false }}">
         <span style="{{ consentCss }}">Нажимая кнопку, вы даёте <a href="/soglasie-na-obrabotku/" style="{{ linkCss }}">согласие на обработку персональных данных</a> в соответствии с <a href="/politika-konfidencialnosti/" style="{{ linkCss }}">Политикой конфиденциальности</a></span>
@@ -185,6 +260,7 @@ KINDS['Приёмка'] = { ...KINDS['Встроенная'], kicker: '', title:
 KINDS['Шоурум'] = { ...KINDS['Встроенная'], kicker: '', title: 'Записаться в шоурум', subtitle: 'Оставьте контакты, чтобы согласовать удобное время встречи в шоуруме.', cta: 'Записаться в шоурум', sentText: 'Это демонстрация формы. Данные не отправлены.' };
 KINDS['Просмотр объектов'] = { ...KINDS['Попап'], title: 'Посмотрите наши объекты', subtitle: 'Оставьте свои контакты и вы получите:', perks: ['— просмотр объектов на интересующей стадии ремонта', '— предварительный расчет бюджета вашего ремонта', '— консультацию инженера', '— рекомендации по оптимизации затрат', '— понимание этапов реализации ремонта.'], cta: 'Посмотреть объекты' };
 const KIND_ALIASES = { repair: 'Встроенная', design: 'Дизайн', acceptance: 'Приёмка', showroom: 'Шоурум', partner: 'Партнёрство', viewing: 'Просмотр объектов' };
+const MEETING_NAME_FIELD = { label: 'ФИО', placeholder: 'Петров Петр Петрович' };
 
 const SENT_STEPS = [
   'Инженер посмотрит адрес и площадь, чтобы приехать подготовленным.',
@@ -229,7 +305,7 @@ class Component extends DCLogic {
 
     return {
       rootClass: 'espada-form' + (meeting ? ' espada-form--meeting' : '') + (brand ? ' espada-form--brand' : ''),
-      rootCss: 'container-type:inline-size;position:relative;font-family:TildaSans,\'Helvetica Neue\',Helvetica,sans-serif;'
+      rootCss: meeting ? '' : 'container-type:inline-size;position:relative;font-family:TildaSans,\'Helvetica Neue\',Helvetica,sans-serif;'
         + 'background:' + (brand ? '#00AD9F' : (dark ? '#313131' : '#fff')) + ';padding:' + (brand ? '0' : (dark ? '24px' : (this.props.modal ? '54px 30px 30px' : '30px')))
         + ';border-radius:5px;display:flex;flex-direction:column;gap:16px;color:' + txt,
       closable: false,
@@ -252,6 +328,8 @@ class Component extends DCLogic {
 
       isForm: !sent,
       isSent: sent,
+      formCss: 'display:flex;flex-direction:column;' + (meeting ? '' : 'gap:14px'),
+      fieldCss: 'display:flex;flex-direction:column;' + (meeting ? '' : 'gap:6px'),
 
       topError: (phoneError || nameError || consentError) ? 'Проверьте отмеченные поля — заявка не отправлена.' : '',
       hasConsent: !dark,
@@ -260,34 +338,45 @@ class Component extends DCLogic {
       boxCss: 'width:17px;height:17px;flex:0 0 17px;display:flex;align-items:center;justify-content:center;margin-top:2px;'
         + 'font-size:11px;font-weight:700;color:#fff;background:' + (filled && !error ? '#00AD9F' : 'transparent')
         + ';border:1px solid ' + (error ? '#c0392b' : (filled ? '#00AD9F' : '#bfbfbf')),
-      consentCss: 'font-size:12.5px;line-height:1.45;color:' + muted,
-      linkCss: 'color:' + (dark || brand ? '#fff' : '#00AD9F') + ';text-decoration:underline',
+      consentLabelCss: 'display:flex;align-items:flex-start;cursor:pointer;' + (meeting ? '' : 'gap:9px;min-height:44px'),
+      checkboxCss: 'cursor:pointer;accent-color:#00AD9F;' + (meeting ? '' : 'width:17px;height:17px;flex:0 0 17px;margin:2px 0 0'),
+      consentCss: meeting ? 'font-size:var(--meeting-consent-size,14px);line-height:var(--meeting-consent-lines,1.2);color:#000' : 'font-size:12.5px;line-height:1.45;color:' + muted,
+      linkCss: meeting ? 'color:var(--c-meeting)' : 'color:' + (dark || brand ? '#fff' : '#00AD9F') + ';text-decoration:underline',
       consentError: consentError ? 'Без согласия на обработку данных заявку отправить нельзя' : '',
 
       fields: k.fields.map(f => {
         const isBroken = (phoneError && f.key === 'phone') || (nameError && f.key === 'name');
         const val = values[f.key];
+        const isMeetingPhone = meeting && f.key === 'phone';
+        const isMeetingName = meeting && f.key === 'name';
         return {
           key: f.key,
           change: (e) => this.setState({ values: { ...this.state.values, [f.key]: e.target.value } }),
-          label: f.key === 'phone' && (meeting || brand) ? 'Телефон' : f.label,
-          labelCss: 'font-size:16px;font-weight:400;color:' + (isBroken ? '#c0392b' : (meeting ? '#00AD9F' : muted)),
+          label: isMeetingName ? MEETING_NAME_FIELD.label : (isMeetingPhone || (brand && f.key === 'phone') ? 'Телефон' : f.label),
+          labelCss: 'font-size:16px;font-weight:' + (meeting ? '500' : '400')
+            + ';color:' + (isBroken ? '#c0392b' : (meeting ? 'var(--c-meeting)' : muted)),
           isSelect: !!f.select,
           isText: !f.select,
           type: f.type || 'text',
           value: val,
-          placeholder: f.placeholder || '',
+          placeholder: isMeetingPhone ? '(000) 000-00-00' : (isMeetingName ? MEETING_NAME_FIELD.placeholder : (f.placeholder || '')),
+          controlClass: 'espada-form__input' + (isMeetingPhone ? ' espada-form__input--meeting-phone' : ''),
+          isMeetingPhone,
           options: f.options || [],
           error: isBroken ? (f.key === 'name' ? 'Введите ваше имя' : 'Введите номер полностью — 10 цифр после +7') : '',
-          inputCss: 'height:50px;border:1px solid ' + (isBroken ? '#c0392b' : (val ? '#00AD9F' : '#d9d9d9'))
-            + ';border-radius:5px;padding:0 13px;font-size:18px;color:' + (meeting ? '#fff;background:#00AD9F' : '#313131;background:#fff') + ';outline:none',
+          inputCss: meeting
+            ? 'border:0;border-radius:5px;color:#fff;background:var(--c-meeting);'
+              + (isBroken ? 'box-shadow:inset 0 0 0 2px #c0392b;' : '')
+            : 'height:50px;border:1px solid ' + (isBroken ? '#c0392b' : (val ? '#00AD9F' : '#d9d9d9'))
+              + ';border-radius:5px;padding:0 13px;font-size:18px;color:#313131;background:#fff;outline:none',
         };
       }),
 
       cta: this.props.cta || k.cta,
-      btnCss: 'background:' + (brand ? '#fff' : '#00AD9F') + ';color:' + (brand ? '#026B63' : '#fff') + ';border:0;border-radius:5px;padding:16px 20px;'
-        + 'font-size:16px;font-weight:600;letter-spacing:.02em;text-transform:' + (meeting || brand ? 'none' : 'uppercase') + ';transition:background .2s,box-shadow .2s;'
-        + 'align-self:' + (brand ? 'center' : (dark || meeting ? 'flex-start' : 'stretch')),
+      buttonClass: meeting ? 'espada-form__meeting-submit' : '',
+      btnCss: meeting ? '' : 'background:' + (brand ? '#fff' : '#00AD9F') + ';color:' + (brand ? '#026B63' : '#fff') + ';border:0;border-radius:5px;padding:16px 20px;'
+        + 'font-size:16px;font-weight:600;letter-spacing:.02em;text-transform:' + (brand ? 'none' : 'uppercase') + ';transition:background .2s,box-shadow .2s;'
+        + 'align-self:' + (brand ? 'center' : (dark ? 'flex-start' : 'stretch')),
       submit: (e) => {
         e.preventDefault();
         const validPhone = phoneDigits.length === 11 && /^[78]/.test(phoneDigits);

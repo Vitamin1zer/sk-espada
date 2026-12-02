@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta name="espada-revision" content="20261127-grid">
+<meta name="espada-revision" content="20261202-meeting">
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20261127-grid"></script>
-<link rel="stylesheet" href="assets/demo.css?v=20261127-grid">
-<script src="assets/demo.js?v=20261127-grid" defer></script>
+<script src="./support.js?v=20261202-meeting"></script>
+<link rel="stylesheet" href="assets/demo.css?v=20261202-meeting">
+<script src="assets/demo.js?v=20261202-meeting" defer></script>
 </head>
 <body>
 <template data-dc-source><x-dc>
@@ -32,6 +32,10 @@ a:not([data-button-link]):hover{color:#026B63}
 button{font-family:inherit;cursor:pointer}
 input,textarea,select{font-family:inherit}
 ::selection{background:#00AD9F;color:#fff}
+.espada-contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
+@container (width < 640px){
+  .espada-contact-grid{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </helmet>
 
@@ -134,7 +138,7 @@ input,textarea,select{font-family:inherit}
   <sc-if value="{{ isContacts }}" hint-placeholder-val="{{ false }}">
     <div>
       <section data-screen-label="Контакты" style="background:#fff;padding:0 0 clamp(36px,4cqw,64px)">
-        <div style="max-width:1200px;margin:0 auto;padding:0 clamp(16px,1.4cqw,20px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(20px,2.4cqw,36px);align-items:start">
+        <div class="espada-contact-grid" style="max-width:1200px;margin:0 auto;padding:0 clamp(16px,1.4cqw,20px);gap:clamp(20px,2.4cqw,36px)">
           <sc-for list="{{ channels }}" as="c" hint-placeholder-count="4">
             <div style="min-width:0;display:flex;flex-direction:column;gap:10px;border-top:2px solid #00AD9F;padding-top:16px">
               <span style="font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#929292">{{ c.label }}</span>
@@ -177,7 +181,7 @@ input,textarea,select{font-family:inherit}
       <section data-screen-label="Отделы" style="background:#fff;padding:clamp(44px,5cqw,80px) 0">
         <div style="max-width:1200px;margin:0 auto;padding:0 clamp(16px,1.4cqw,20px)">
           <h2 style="margin:0 0 clamp(22px,2.4cqw,36px);font-size:clamp(28px,3cqw,42px);line-height:1.14;font-weight:600;letter-spacing:-.01em;text-transform:uppercase;color:#000">Куда писать по конкретному вопросу</h2>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(16px,1.8cqw,26px);align-items:start">
+          <div class="espada-contact-grid" style="gap:clamp(16px,1.8cqw,26px)">
             <sc-for list="{{ departments }}" as="d" hint-placeholder-count="4">
               <div style="background:#f8f8f8;padding:clamp(20px,2cqw,26px);display:flex;flex-direction:column;gap:12px;min-width:0">
                 <h3 style="margin:0;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#00AD9F">{{ d.title }}</h3>
