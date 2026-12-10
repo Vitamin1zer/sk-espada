@@ -1,0 +1,21 @@
+/* UI-kit: a linked card is one target, including its photo, text and padding. */
+:is(a.esp-card-link,.esp-card>a,.esp-feature>a,a.espada-service-card,.esp-service-links a,a.main-project,a.main-video-card,[data-screen-label="Примеры работ"] a:has([role="img"])) {
+  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease;
+}
+:is(a.esp-card-link,.esp-card>a,.esp-feature>a,a.espada-service-card,.esp-service-links a,a.main-project,a.main-video-card,[data-screen-label="Примеры работ"] a:has([role="img"])):is(:hover,:focus-visible),
+:is(a.esp-card-link,.esp-card>a,.esp-feature>a,a.espada-service-card,.esp-service-links a,a.main-project,a.main-video-card,[data-screen-label="Примеры работ"] a:has([role="img"])):is(:hover,:focus-visible) :is(h2,h3,p,span,strong) {
+  text-decoration:none!important;
+}
+@media(hover:hover) {
+  :is(a.esp-card-link,.esp-card>a,.esp-feature>a,a.espada-service-card,.esp-service-links a,a.main-project,a.main-video-card,[data-screen-label="Примеры работ"] a:has([role="img"])):hover {
+    transform:translateY(-3px);box-shadow:0 6px 16px rgb(0 64 58 / 16%);
+  }
+}
+:is(a.esp-card-link,.esp-card>a,.esp-feature>a,a.espada-service-card,.esp-service-links a,a.main-project,a.main-video-card,[data-screen-label="Примеры работ"] a:has([role="img"])):focus-visible {
+  outline:2px solid #026b63;outline-offset:3px;box-shadow:0 6px 16px rgb(0 64 58 / 16%);
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(a.esp-card-link,.esp-card>a,.esp-feature>a,a.espada-service-card,.esp-service-links a,a.main-project,a.main-video-card,[data-screen-label="Примеры работ"] a:has([role="img"])) {
+    transition:none!important;transform:none!important;
+  }
+}
