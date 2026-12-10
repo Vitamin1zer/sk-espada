@@ -19,3 +19,19 @@
     transition:none!important;transform:none!important;
   }
 }
+
+/* Button feedback follows the next-step button in the quiz. Never recolour the
+   button here: filled, outlined and icon controls keep their own palette. */
+:is(button,input[type="button"],input[type="reset"],input[type="submit"],a.esp-cta,a[data-button-link]:not(.esp-card-link):not(.espada-section-link):not(.espada-service-card),a.wp-block-button__link,.nb-all-work a,.nb-hero-actions a):not(:disabled):not([aria-disabled="true"]) {
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease !important;
+}
+@media (hover:hover) {
+  :is(button,input[type="button"],input[type="reset"],input[type="submit"],a.esp-cta,a[data-button-link]:not(.esp-card-link):not(.espada-section-link):not(.espada-service-card),a.wp-block-button__link,.nb-all-work a,.nb-hero-actions a):not(:disabled):not([aria-disabled="true"]):hover {box-shadow:0 8px 22px rgba(0,0,0,.2) !important}
+}
+:is(button,input[type="button"],input[type="reset"],input[type="submit"],a.esp-cta,a[data-button-link]:not(.esp-card-link):not(.espada-section-link):not(.espada-service-card),a.wp-block-button__link,.nb-all-work a,.nb-hero-actions a):not(:disabled):not([aria-disabled="true"]):focus-visible {outline:2px solid #026b63;outline-offset:3px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+@media (prefers-reduced-motion:reduce) {
+  :is(button,input[type="button"],input[type="reset"],input[type="submit"],a.esp-cta,a[data-button-link]:not(.esp-card-link):not(.espada-section-link):not(.espada-service-card),a.wp-block-button__link,.nb-all-work a,.nb-hero-actions a):not(:disabled):not([aria-disabled="true"]) {transition:none !important}
+}
+/* The photograph stays edge-to-edge; the caption has its own clickable inset. */
+.nb-work-card > span,
+section[data-screen-label="Примеры работ"] a:has([role="img"]) > span {padding:0 14px 14px}

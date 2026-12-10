@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta name="espada-revision" content="20261210-card-ui">
+<meta name="espada-revision" content="20261210-service-approval">
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20261210-card-ui"></script>
-<link rel="stylesheet" href="assets/demo.css?v=20261210-card-ui">
-<script src="assets/demo.js?v=20261210-card-ui" defer></script>
-</head>
+<script src="./support.js?v=20261210-service-approval"></script>
+<link rel="stylesheet" href="assets/demo.css?v=20261210-service-approval">
+<script src="assets/demo.js?v=20261210-service-approval" defer></script>
+<link rel="stylesheet" href="assets/card-interactions.css?v=20261210-service-approval"></head>
 <body>
 <template data-dc-source><x-dc>
 <helmet>
@@ -235,14 +235,14 @@ input,textarea,select{font-family:inherit}
 .main-tariff-heading h2 {margin:0}
 .main-tabs {display:flex;gap:14px}
 .main-tabs button {font-size:17px;letter-spacing:0;border-radius:5px;padding:14px 22px;font-weight:600}
-.main-tariffs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px;align-items:start}
-.main-tariff {min-width:0;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
-.main-tariff-box {background:#00ad9f;color:#fff;border-radius:5px;padding:28px 24px;width:100%}
+.main-tariffs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px;align-items:stretch}
+.main-tariff {min-width:0;display:flex;flex-direction:column;gap:18px;align-items:stretch}
+.main-tariff-box {flex:1;background:#00ad9f;color:#fff;border-radius:5px;padding:28px 24px;width:100%}
 .main-home .main-tariff h3 {font-size:22px;text-transform:none;margin:0;line-height:1.2;min-height:52px}
 .main-tariff-price {font-size:26px;font-weight:400;font-style:italic;line-height:1.15;margin:24px 0}
 .main-tariff-price > span:not(.sc-interp) {display:block;font-size:16px;font-style:normal;margin-top:6px}
 .main-tariff ul {list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:13px;font-size:18px;line-height:1.4;font-weight:400}
-.main-home .main-tariff-cta {font-size:17px;padding:13px 20px;max-width:100%;background:#026b63}
+.main-home .main-tariff-cta {width:100%;text-align:center;font-size:17px;padding:13px 20px;max-width:100%;background:#026b63}
 .main-home .main-tariff-cta:hover {background:#014f49}
 .main-portfolio {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 28px;margin-top:36px}
 .main-project {color:#313131}

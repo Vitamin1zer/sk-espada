@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta name="espada-revision" content="20261210-card-ui">
+<meta name="espada-revision" content="20261210-service-approval">
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20261210-card-ui"></script>
-<link rel="stylesheet" href="assets/demo.css?v=20261210-card-ui">
-<script src="assets/demo.js?v=20261210-card-ui" defer></script>
-</head>
+<script src="./support.js?v=20261210-service-approval"></script>
+<link rel="stylesheet" href="assets/demo.css?v=20261210-service-approval">
+<script src="assets/demo.js?v=20261210-service-approval" defer></script>
+<link rel="stylesheet" href="assets/card-interactions.css?v=20261210-service-approval"></head>
 <body>
 <template data-dc-source><x-dc>
 <helmet>
@@ -50,15 +50,15 @@
 .espada-design-page .design-text-link{border:0;background:none;color:#5c5c5c;text-decoration:underline;text-underline-offset:4px;padding:12px 0;font-size:15px;cursor:pointer}
 .espada-design-page .design-showroom figure{margin:0}
 .espada-design-page .design-showroom figcaption{font-size:13px;line-height:1.45;color:#929292;margin-top:12px}
-.espada-design-page .design-tariffs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start;margin-top:38px}
-.espada-design-page .design-tariff{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.espada-design-page .design-tariff__card{width:100%;background:#00AD9F;color:#fff;border-radius:5px;overflow:hidden}
+.espada-design-page .design-tariffs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:stretch;margin-top:38px}
+.espada-design-page .design-tariff{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:14px}
+.espada-design-page .design-tariff__card{flex:1;width:100%;background:#00AD9F;color:#fff;border-radius:5px;overflow:hidden}
 .espada-design-page .design-tariff__title{padding:21px 18px;text-align:center;font-size:21px;font-weight:600;line-height:1.25}
 .espada-design-page .design-tariff__price{padding:17px 18px;background:#026B63;text-align:center}
 .espada-design-page .design-tariff__price em{font-size:28px;font-weight:400;line-height:1.2}
 .espada-design-page .design-tariff__price small{display:block;margin-top:6px;font-size:13px}
 .espada-design-page .design-tariff__items{display:flex;flex-direction:column;gap:12px;padding:28px 24px;font-size:17px;line-height:1.5}
-.espada-design-page .design-tariff>.design-button{background:#026B63;font-size:15px;min-height:48px;padding:14px 18px;max-width:100%}
+.espada-design-page .design-tariff>.design-button{width:100%;text-align:center;background:#026B63;font-size:15px;min-height:48px;padding:14px 18px;max-width:100%}
 .espada-design-page .design-tariff>.design-button:hover{background:#014f49}
 .espada-design-page .design-space{display:grid;grid-template-columns:1fr 1fr 1.8fr;gap:24px;align-items:center;margin-top:36px}
 .espada-design-page .design-space img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:5px}
