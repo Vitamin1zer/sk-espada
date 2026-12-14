@@ -1,6 +1,6 @@
 /* UI-kit: a linked card is one target, including its photo, text and padding. */
 :is(a.esp-card-link,.esp-card>a,.esp-feature>a,a.espada-service-card,.esp-service-links a,a.main-project,a.main-video-card,[data-screen-label="Примеры работ"] a:has([role="img"])) {
-  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease;
+  transition:transform var(--esp-card-duration) ease,box-shadow var(--esp-card-duration) ease,background-color var(--esp-card-duration) ease,border-color var(--esp-card-duration) ease;
 }
 :is(a.esp-card-link,.esp-card>a,.esp-feature>a,a.espada-service-card,.esp-service-links a,a.main-project,a.main-video-card,[data-screen-label="Примеры работ"] a:has([role="img"])):is(:hover,:focus-visible),
 :is(a.esp-card-link,.esp-card>a,.esp-feature>a,a.espada-service-card,.esp-service-links a,a.main-project,a.main-video-card,[data-screen-label="Примеры работ"] a:has([role="img"])):is(:hover,:focus-visible) :is(h2,h3,p,span,strong) {
@@ -8,11 +8,11 @@
 }
 @media(hover:hover) {
   :is(a.esp-card-link,.esp-card>a,.esp-feature>a,a.espada-service-card,.esp-service-links a,a.main-project,a.main-video-card,[data-screen-label="Примеры работ"] a:has([role="img"])):hover {
-    transform:translateY(-3px);box-shadow:0 6px 16px rgb(0 64 58 / 16%);
+    transform:translateY(var(--esp-card-lift));box-shadow:var(--esp-card-shadow);
   }
 }
 :is(a.esp-card-link,.esp-card>a,.esp-feature>a,a.espada-service-card,.esp-service-links a,a.main-project,a.main-video-card,[data-screen-label="Примеры работ"] a:has([role="img"])):focus-visible {
-  outline:2px solid #026b63;outline-offset:3px;box-shadow:0 6px 16px rgb(0 64 58 / 16%);
+  outline:var(--esp-focus-width) solid var(--esp-focus-color);outline-offset:3px;box-shadow:var(--esp-card-shadow);
 }
 @media(prefers-reduced-motion:reduce) {
   :is(a.esp-card-link,.esp-card>a,.esp-feature>a,a.espada-service-card,.esp-service-links a,a.main-project,a.main-video-card,[data-screen-label="Примеры работ"] a:has([role="img"])) {
@@ -23,12 +23,12 @@
 /* Button feedback follows the next-step button in the quiz. Never recolour the
    button here: filled, outlined and icon controls keep their own palette. */
 :is(button,input[type="button"],input[type="reset"],input[type="submit"],a.esp-cta,a[data-button-link]:not(.esp-card-link):not(.espada-section-link):not(.espada-service-card),a.wp-block-button__link,.nb-all-work a,.nb-hero-actions a):not(:disabled):not([aria-disabled="true"]) {
-  transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease !important;
+  transition:background-color var(--esp-button-duration) ease,color var(--esp-button-duration) ease,border-color var(--esp-button-duration) ease,box-shadow var(--esp-button-duration) ease,transform var(--esp-button-duration) ease !important;
 }
 @media (hover:hover) {
-  :is(button,input[type="button"],input[type="reset"],input[type="submit"],a.esp-cta,a[data-button-link]:not(.esp-card-link):not(.espada-section-link):not(.espada-service-card),a.wp-block-button__link,.nb-all-work a,.nb-hero-actions a):not(:disabled):not([aria-disabled="true"]):hover {box-shadow:0 8px 22px rgba(0,0,0,.2) !important}
+  :is(button,input[type="button"],input[type="reset"],input[type="submit"],a.esp-cta,a[data-button-link]:not(.esp-card-link):not(.espada-section-link):not(.espada-service-card),a.wp-block-button__link,.nb-all-work a,.nb-hero-actions a):not(:disabled):not([aria-disabled="true"]):hover {box-shadow:var(--esp-button-shadow) !important}
 }
-:is(button,input[type="button"],input[type="reset"],input[type="submit"],a.esp-cta,a[data-button-link]:not(.esp-card-link):not(.espada-section-link):not(.espada-service-card),a.wp-block-button__link,.nb-all-work a,.nb-hero-actions a):not(:disabled):not([aria-disabled="true"]):focus-visible {outline:2px solid #026b63;outline-offset:3px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+:is(button,input[type="button"],input[type="reset"],input[type="submit"],a.esp-cta,a[data-button-link]:not(.esp-card-link):not(.espada-section-link):not(.espada-service-card),a.wp-block-button__link,.nb-all-work a,.nb-hero-actions a):not(:disabled):not([aria-disabled="true"]):focus-visible {outline:var(--esp-focus-width) solid var(--esp-focus-color);outline-offset:3px;box-shadow:var(--esp-button-shadow)}
 @media (prefers-reduced-motion:reduce) {
   :is(button,input[type="button"],input[type="reset"],input[type="submit"],a.esp-cta,a[data-button-link]:not(.esp-card-link):not(.espada-section-link):not(.espada-service-card),a.wp-block-button__link,.nb-all-work a,.nb-hero-actions a):not(:disabled):not([aria-disabled="true"]) {transition:none !important}
 }

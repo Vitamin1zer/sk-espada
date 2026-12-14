@@ -5,15 +5,20 @@
   --c-meeting: #01ad9f;
   --c-ink: #313131;
   --c-muted: #5c5c5c;
+  --c-muted-2: #929292;
   --c-bg: #fff;
   --c-bg-alt: #f8f8f8;
   --c-line: #d9d9d9;
+  --c-line-4: #ededed;
+  --c-danger: #c0392b;
+  --c-danger-bg: #fdecea;
+  --c-danger-text: #a5301f;
   --radius-control: 5px;
 }
 
 /* Общие состояния. Геометрия самих компонентов хранится в HTML-макетах. */
 html { scroll-behavior: smooth; }
-body { font-family: TildaSans, 'Helvetica Neue', Helvetica, sans-serif; }
+body { font-family: var(--esp-font-family); }
 h1 { font-weight:800; }
 h2, h3 { font-weight:600; }
 button, input, textarea, select { font: inherit; }
@@ -26,10 +31,10 @@ a[data-button-link], a[style*="padding"][style*="background"], a[style*="padding
 button, input, textarea, select, a { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible,
 select:focus-visible, summary:focus-visible {
-  outline: 2px solid var(--c-brand);
+  outline: var(--esp-focus-width) solid var(--esp-focus-color);
   outline-offset: 4px;
 }
-button:disabled { cursor: default; opacity: .45; }
+button:disabled { cursor: default; opacity: var(--esp-disabled-opacity); }
 img { max-width: 100%; }
 .espada-header-host { position:sticky;top:0;z-index:60; }
 .espada-form { min-width:0; }

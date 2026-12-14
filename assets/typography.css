@@ -1,0 +1,36 @@
+/* Typography primitives shared by WordPress templates, the compiled layouts
+   and the form/quiz states. Breakpoints keep their existing proportions. */
+:root {
+  --esp-font-family: TildaSans, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --esp-font-scale: 1;
+  --esp-leading-scale: 1;
+  --esp-tracking-scale: 1;
+  --esp-weight-300: 300;
+  --esp-weight-400: 400;
+  --esp-weight-500: 500;
+  --esp-weight-600: 600;
+  --esp-weight-650: 650;
+  --esp-weight-700: 700;
+  --esp-weight-800: 800;
+  --esp-weight-900: 900;
+  --esp-style-normal: normal;
+  --esp-style-italic: italic;
+  --esp-case-uppercase: uppercase;
+  --esp-case-none: none;
+  --esp-reading-size: calc(20px * var(--esp-font-scale));
+  --esp-reading-size-mobile: calc(17px * var(--esp-font-scale));
+  --esp-reading-leading: calc(1.5 * var(--esp-leading-scale));
+
+  --esp-focus-color: #026b63;
+  --esp-focus-width: 2px;
+  --esp-button-duration: .2s;
+  --esp-button-shadow: 0 8px 22px rgb(0 0 0 / 20%);
+  --esp-card-duration: .18s;
+  --esp-card-lift: -3px;
+  --esp-card-shadow: 0 6px 16px rgb(0 64 58 / 16%);
+  --esp-disabled-opacity: .45;
+}
+
+body { font-family: var(--esp-font-family); }
+:is(b, strong) { font-weight: var(--esp-weight-700); }
+em { font-style: var(--esp-style-italic); }

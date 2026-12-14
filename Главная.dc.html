@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta name="espada-revision" content="20261210-service-approval">
+<meta name="espada-revision" content="20261214-release-prep">
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20261210-service-approval"></script>
-<link rel="stylesheet" href="assets/demo.css?v=20261210-service-approval">
-<script src="assets/demo.js?v=20261210-service-approval" defer></script>
-<link rel="stylesheet" href="assets/card-interactions.css?v=20261210-service-approval"></head>
+<script src="./support.js?v=20261214-release-prep"></script>
+<link rel="stylesheet" href="assets/typography.css?v=20261214-release-prep">
+<link rel="stylesheet" href="assets/demo.css?v=20261214-release-prep">
+<script src="assets/phone.js?v=20261214-release-prep"></script>
+<script src="assets/demo.js?v=20261214-release-prep" defer></script>
+<link rel="stylesheet" href="assets/card-interactions.css?v=20261214-release-prep"></head>
 <body>
 <template data-dc-source><x-dc>
 <helmet>
@@ -925,8 +927,22 @@ function createResultCarousel(wrap, openPhoto) {
 }
 
 class Component extends DCLogic {
-  componentDidMount() { this.resultCarousel = createResultCarousel(document.querySelector('.main-result-carousel'), src => this.setState({ resultPhoto: src })); }
-  componentWillUnmount() { if (this.resultCarousel) this.resultCarousel.destroy(); }
+  componentDidMount() {
+    this.resultCarousel = createResultCarousel(document.querySelector('.main-result-carousel'), src => this.setState({ resultPhoto: src }));
+    document.addEventListener('keydown', this.closeStoryOnEscape);
+  }
+  componentWillUnmount() {
+    if (this.resultCarousel) this.resultCarousel.destroy();
+    document.removeEventListener('keydown', this.closeStoryOnEscape);
+  }
+
+  closeStory = () => this.setState({ storyPopup: false }, () => this.storyTrigger?.focus());
+
+  closeStoryOnEscape = event => {
+    if (event.key !== 'Escape' || event.defaultPrevented || !this.state.storyPopup || document.querySelector('dialog[open]')) return;
+    event.preventDefault();
+    this.closeStory();
+  };
 
   state = { resultPhoto: '', tab: 'novostroyka', faq: 0, pshift: 0, popup: false, quizPopup: false, storyPopup: false, requestSent: false, reviewTab: 0, expandedReviews: {}, worryShift: 0, modalTop: 24, modalHeight: 720 };
 
@@ -978,8 +994,13 @@ class Component extends DCLogic {
       modalCss: '--main-local-top:' + this.state.modalTop + 'px;--main-local-height:' + this.state.modalHeight + 'px',
       openQuiz: (e) => this.setState(Object.assign({ quizPopup: true }, this.modalPosition(e))),
       closeQuiz: () => this.setState({ quizPopup: false }),
-      openStory: (e) => this.setState(Object.assign({ storyPopup: true }, this.modalPosition(e))),
-      closeStory: () => this.setState({ storyPopup: false }),
+      openStory: (event) => {
+        this.storyTrigger = event.currentTarget;
+        this.setState({ storyPopup: true, ...this.modalPosition(event) }, () => {
+          document.querySelector('.main-story-modal .main-modal-close')?.focus();
+        });
+      },
+      closeStory: this.closeStory,
       openPopup: (e) => this.setState(Object.assign({ popup: true }, this.modalPosition(e))),
       closePopup: () => this.setState({ popup: false }),
       noSubmit: (e) => { e.preventDefault(); this.setState(Object.assign({ popup: false, requestSent: true }, this.modalPosition(e))); },

@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta name="espada-revision" content="20261210-service-approval">
+<meta name="espada-revision" content="20261214-release-prep">
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20261210-service-approval"></script>
-<link rel="stylesheet" href="assets/demo.css?v=20261210-service-approval">
-<script src="assets/demo.js?v=20261210-service-approval" defer></script>
-<link rel="stylesheet" href="assets/card-interactions.css?v=20261210-service-approval"></head>
+<script src="./support.js?v=20261214-release-prep"></script>
+<link rel="stylesheet" href="assets/typography.css?v=20261214-release-prep">
+<link rel="stylesheet" href="assets/demo.css?v=20261214-release-prep">
+<script src="assets/phone.js?v=20261214-release-prep"></script>
+<script src="assets/demo.js?v=20261214-release-prep" defer></script>
+<link rel="stylesheet" href="assets/card-interactions.css?v=20261214-release-prep"></head>
 <body>
 <template data-dc-source><x-dc>
 <helmet>
@@ -20,8 +22,8 @@
 @font-face{font-family:TildaSans;src:url("assets/fonts/TildaSans-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-a{color:#00AD9F;text-decoration:none}
-a:not([data-button-link]):hover{color:#026B63}
+a{color:var(--c-brand);text-decoration:none}
+a:not([data-button-link]):hover{color:var(--c-brand-dark)}
 button{font-family:inherit;cursor:pointer}
 input,textarea,select{font-family:inherit}
 </style>
@@ -41,10 +43,10 @@ input,textarea,select{font-family:inherit}
 
   <sc-if value="{{ cards }}" hint-placeholder-val="{{ true }}">
     <div style="display:flex;flex-direction:column;gap:18px">
-      <h3 style="margin:0;font-size:20px;font-weight:600;color:#313131;line-height:1.3;text-align:center">{{ question }}</h3>
+      <h3 style="margin:0;font-size:20px;font-weight:600;color:var(--c-ink);line-height:1.3;text-align:center">{{ question }}</h3>
       <div style="{{ cardGridCss }}">
         <sc-for list="{{ cards }}" as="c" hint-placeholder-count="4">
-          <button type="button" onClick="{{ c.go }}" aria-label="{{ c.t }}" aria-pressed="{{ c.selected }}" style="{{ c.css }}" style-hover="border-color:#00AD9F;background:#f2fbfa;color:#313131">
+          <button type="button" onClick="{{ c.go }}" aria-label="{{ c.t }}" aria-pressed="{{ c.selected }}" style="{{ c.css }}" style-hover="border-color:var(--c-brand);background:#f2fbfa;color:var(--c-ink)">
             <sc-if value="{{ c.img }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="{{ c.t }}" style="{{ c.imageCss }}"></span></sc-if>
             <span style="font-size:16px;font-weight:400;line-height:1.25;color:inherit">{{ c.t }}</span>
             <sc-if value="{{ c.hint }}" hint-placeholder-val="{{ true }}">
@@ -58,19 +60,19 @@ input,textarea,select{font-family:inherit}
 
   <sc-if value="{{ isArea }}" hint-placeholder-val="{{ false }}">
     <div style="display:flex;flex-direction:column;gap:20px">
-      <h3 style="margin:0;font-size:20px;font-weight:600;color:#313131;line-height:1.3;text-align:center">{{ question }}</h3>
+      <h3 style="margin:0;font-size:20px;font-weight:600;color:var(--c-ink);line-height:1.3;text-align:center">{{ question }}</h3>
       <div style="display:flex;align-items:baseline;gap:10px">
-        <span style="font-size:clamp(30px,3cqw,44px);font-weight:800;line-height:1;color:#00AD9F;font-variant-numeric:tabular-nums">{{ area }}</span>
+        <span style="font-size:clamp(30px,3cqw,44px);font-weight:800;line-height:1;color:var(--c-brand);font-variant-numeric:tabular-nums">{{ area }}</span>
         <span style="font-size:15px;color:#5c5c5c">м²</span>
       </div>
-      <input type="range" min="6" max="250" step="1" value="{{ area }}" onInput="{{ setArea }}" style="width:100%;accent-color:#00AD9F" />
+      <input type="range" min="6" max="250" step="1" value="{{ area }}" onInput="{{ setArea }}" style="width:100%;accent-color:var(--c-brand)" />
       <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#929292;font-variant-numeric:tabular-nums">
         <span>6 м²</span>
         <span>250 м²</span>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <sc-for list="{{ presets }}" as="pr" hint-placeholder-count="4">
-          <button type="button" onClick="{{ pr.go }}" style="{{ pr.css }}" style-hover="border-color:#026B63;background:#026B63;color:#fff">{{ pr.t }}</button>
+          <button type="button" onClick="{{ pr.go }}" style="{{ pr.css }}" style-hover="border-color:var(--c-brand-dark);background:var(--c-brand-dark);color:#fff">{{ pr.t }}</button>
         </sc-for>
       </div>
 
@@ -80,50 +82,50 @@ input,textarea,select{font-family:inherit}
   <sc-if value="{{ isContacts }}" hint-placeholder-val="{{ false }}">
     <div style="display:flex;flex-direction:column;gap:16px">
       <sc-if value="{{ contactTitle }}" hint-placeholder-val="{{ false }}"><h3 style="margin:0;font-size:24px;font-weight:600;line-height:1.25;text-align:center">{{ contactTitle }}</h3></sc-if>
-      <p style="margin:0;font-size:20px;font-weight:400;color:#313131;line-height:1.3;text-align:center">{{ question }}</p>
+      <p style="margin:0;font-size:20px;font-weight:400;color:var(--c-ink);line-height:1.3;text-align:center">{{ question }}</p>
       <div style="{{ summaryBoxCss }}"><span style="font-size:16px;font-weight:600">Ваши ответы</span><span style="font-size:16px;font-weight:400;line-height:1.5">{{ summary }}</span></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px">
         <sc-if value="{{ needsName }}" hint-placeholder-val="{{ true }}">
         <label style="display:flex;flex-direction:column;gap:6px">
           <span style="font-size:16px;font-weight:400;color:#5c5c5c">Имя</span>
-          <input type="text" name="name" value="{{ name }}" onChange="{{ setName }}" autocomplete="given-name" placeholder="Иван" style="height:50px;border:1px solid #d9d9d9;border-radius:5px;padding:0 13px;font-size:18px;color:#313131;background:#fff;outline:none" style-focus="border-color:#00AD9F" />
+          <input type="text" name="name" value="{{ name }}" onChange="{{ setName }}" autocomplete="given-name" placeholder="Иван" style="height:50px;border:1px solid var(--c-line);border-radius:5px;padding:0 13px;font-size:18px;color:var(--c-ink);background:#fff;outline:none" style-focus="border-color:var(--c-brand)" />
         </label>
         </sc-if>
         <label style="display:flex;flex-direction:column;gap:6px">
           <span style="font-size:16px;font-weight:400;color:#5c5c5c">Телефон</span>
-          <input type="tel" name="phone" autocomplete="tel" value="{{ phone }}" onChange="{{ setPhone }}" placeholder="+7 (000) 000-00-00" style="height:50px;border:1px solid #d9d9d9;border-radius:5px;padding:0 13px;font-size:18px;color:#313131;background:#fff;outline:none" style-focus="border-color:#00AD9F" />
+          <input type="tel" name="phone" autocomplete="tel" value="{{ phone }}" onChange="{{ setPhone }}" placeholder="+7 (000) 000-00-00" style="height:50px;border:1px solid var(--c-line);border-radius:5px;padding:0 13px;font-size:18px;color:var(--c-ink);background:#fff;outline:none" style-focus="border-color:var(--c-brand)" />
         </label>
       </div>
       <label style="display:flex;gap:9px;align-items:flex-start;min-height:44px;cursor:pointer">
-        <input type="checkbox" name="consent" aria-label="Согласие на обработку персональных данных" checked="{{ consent }}" onChange="{{ setConsent }}" style="width:17px;height:17px;flex:0 0 17px;margin:2px 0 0;accent-color:#00AD9F" />
-        <span style="font-size:13px;line-height:1.45;color:#5c5c5c">Я даю <a href="/soglasie-na-obrabotku/" style="color:#00AD9F;text-decoration:underline">согласие на обработку моих персональных данных</a> в соответствии с <a href="/politika-konfidencialnosti/" style="color:#00AD9F;text-decoration:underline">Политикой конфиденциальности</a></span>
+        <input type="checkbox" name="consent" aria-label="Согласие на обработку персональных данных" checked="{{ consent }}" onChange="{{ setConsent }}" style="width:17px;height:17px;flex:0 0 17px;margin:2px 0 0;accent-color:var(--c-brand)" />
+        <span style="font-size:13px;line-height:1.45;color:#5c5c5c">Я даю <a href="/soglasie-na-obrabotku/" style="color:var(--c-brand);text-decoration:underline">согласие на обработку моих персональных данных</a> в соответствии с <a href="/politika-konfidencialnosti/" style="color:var(--c-brand);text-decoration:underline">Политикой конфиденциальности</a></span>
       </label>
     </div>
   </sc-if>
 
   <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
     <div style="display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center">
-      <div role="status" style="border-radius:5px;background:#f2fbfa;color:#026B63;padding:12px 20px;font-size:16px;font-weight:600">Демонстрация завершена</div>
-      <h3 style="margin:0;font-size:24px;font-weight:600;color:#313131;line-height:1.2">Вы заполнили запрос</h3>
+      <div role="status" style="border-radius:5px;background:#f2fbfa;color:var(--c-brand-dark);padding:12px 20px;font-size:16px;font-weight:600">Демонстрация завершена</div>
+      <h3 style="margin:0;font-size:24px;font-weight:600;color:var(--c-ink);line-height:1.2">Вы заполнили запрос</h3>
       <p style="margin:0;font-size:16px;font-weight:400;line-height:1.5;color:#5c5c5c;max-width:520px">Это демонстрация: заявка не отправлялась. Ниже — выбранные вами ответы.</p>
       <div style="{{ summaryBoxCss }}"><span style="font-size:16px;font-weight:400;line-height:1.5">{{ summary }}</span></div>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:4px">
-        <a data-button-link="true" href="/portfolio/" style="border-radius:5px;border:1px solid #00AD9F;background:#fff;color:#026B63;padding:14px 22px;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,color .2s" style-hover="background:#026B63;border-color:#026B63;color:#fff">Смотреть работы</a>
-        <button type="button" onClick="{{ reset }}" style="border-radius:5px;border:1px solid #d9d9d9;background:#fff;color:#5c5c5c;padding:14px 22px;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,color .2s" style-hover="background:#f2fbfa;border-color:#026B63;color:#026B63">Пройти заново</button>
+        <a data-button-link="true" href="/portfolio/" style="border-radius:5px;border:1px solid var(--c-brand);background:#fff;color:var(--c-brand-dark);padding:14px 22px;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,color .2s" style-hover="background:var(--c-brand-dark);border-color:var(--c-brand-dark);color:#fff">Смотреть работы</a>
+        <button type="button" onClick="{{ reset }}" style="border-radius:5px;border:1px solid var(--c-line);background:#fff;color:#5c5c5c;padding:14px 22px;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,color .2s" style-hover="background:#f2fbfa;border-color:var(--c-brand-dark);color:var(--c-brand-dark)">Пройти заново</button>
       </div>
     </div>
   </sc-if>
 
-  <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding:14px;border:1px solid #c0392b;border-radius:5px;color:#a5301f;background:#fdecea;font-size:14px;line-height:1.4">{{ error }}</div></sc-if>
+  <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding:14px;border:1px solid var(--c-danger);border-radius:5px;color:var(--c-danger-text);background:var(--c-danger-bg);font-size:14px;line-height:1.4">{{ error }}</div></sc-if>
 
   <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
     <div style="{{ navCss }}">
-      <span aria-live="polite" style="font-size:16px;font-weight:400;line-height:1.4;color:#313131;font-variant-numeric:tabular-nums;white-space:nowrap">{{ counter }}</span>
+      <span aria-live="polite" style="font-size:16px;font-weight:400;line-height:1.4;color:var(--c-ink);font-variant-numeric:tabular-nums;white-space:nowrap">{{ counter }}</span>
       <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap">
       <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}">
-        <button type="button" onClick="{{ back }}" style="border-radius:5px;border:1px solid #d9d9d9;background:transparent;color:#5c5c5c;padding:15px 22px;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:all .2s" style-hover="border-color:#5c5c5c;color:#313131">Назад</button>
+        <button type="button" onClick="{{ back }}" style="border-radius:5px;border:1px solid var(--c-line);background:transparent;color:#5c5c5c;padding:15px 22px;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:all .2s" style-hover="border-color:#5c5c5c;color:var(--c-ink)">Назад</button>
       </sc-if>
-      <button type="button" onClick="{{ next }}" style="border-radius:5px;background:#00AD9F;color:#fff;border:0;padding:15px 26px;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,box-shadow .2s" style-hover="background:#026B63;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.2)">{{ nextLabel }}</button>
+      <button type="button" onClick="{{ next }}" style="border-radius:5px;background:var(--c-brand);color:#fff;border:0;padding:15px 26px;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,box-shadow .2s" style-hover="background:var(--c-brand-dark);color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.2)">{{ nextLabel }}</button>
       </div>
     </div>
   </sc-if>
@@ -225,10 +227,10 @@ class Component extends DCLogic {
       setConsent: (e) => this.setState({ consent: e.target.checked }),
       question: done ? '' : cur.q,
       counter: done ? 'Готово' : 'Шаг № ' + (step + 1) + ' из ' + total,
-      rootCss: 'container-type:inline-size;font-family:TildaSans,\'Helvetica Neue\',Helvetica,sans-serif;color:#313131;background:'
+      rootCss: 'container-type:inline-size;font-family:TildaSans,\'Helvetica Neue\',Helvetica,sans-serif;color:var(--c-ink);background:'
         + (this.props.tone === 'dark' ? '#f8f8f8' : '#fff')
         + ';border-radius:5px;padding:clamp(22px,2.5cqw,40px);display:flex;flex-direction:column;gap:clamp(20px,2.2cqw,30px)',
-      barCss: 'height:100%;border-radius:5px;background:#00AD9F;transition:width .3s cubic-bezier(.4,0,.2,1);width:'
+      barCss: 'height:100%;border-radius:5px;background:var(--c-brand);transition:width .3s cubic-bezier(.4,0,.2,1);width:'
         + Math.round(((done ? total : step) / total) * 100) + '%',
       summaryBoxCss: 'background:' + (this.props.tone === 'dark' ? '#fff' : boxBg)
         + ';border-radius:5px;padding:18px;display:flex;flex-direction:column;gap:8px;width:100%;text-align:left',
@@ -240,10 +242,10 @@ class Component extends DCLogic {
         t: c.t, hint: c.hint, img: c.img || null, selected: pick[step] === c.t,
         imageCss: c.img ? 'width:100%;aspect-ratio:1/1;border-radius:5px;display:block;background-size:cover;background-position:center;background-image:url("' + c.img + '")' : '',
         go: () => this.setState({ pick: { ...Object.fromEntries(Object.entries(pick).filter(([i]) => Number(i) < step)), [step]: c.t }, step: step + 1, error: '' }),
-        css: 'border:1px solid ' + (pick[step] === c.t ? '#00AD9F' : '#d9d9d9')
+        css: 'border:1px solid ' + (pick[step] === c.t ? 'var(--c-brand)' : 'var(--c-line)')
           + ';background:' + (pick[step] === c.t ? '#f2fbfa' : '#fff')
           + (q.style ? ';flex:1 1 140px;max-width:max(140px,calc((100% - 24px)/3))' : '')
-          + ';color:#313131;border-radius:5px;padding:12px;display:flex;flex-direction:column;gap:10px;text-align:center;transition:all .15s',
+          + ';color:var(--c-ink);border-radius:5px;padding:12px;display:flex;flex-direction:column;gap:10px;text-align:center;transition:all .15s',
       })) : null,
 
       isArea: !done && !!cur.area,
@@ -255,8 +257,7 @@ class Component extends DCLogic {
       back: () => this.setState({ step: Math.max(0, step - 1), error: '' }),
       next: () => {
         if (cur.contacts) {
-          const phone = this.state.phone.replace(/\D/g, '');
-          if (!this.state.name.trim() || phone.length !== 11 || !/^[78]/.test(phone) || !this.state.consent) {
+          if (!this.state.name.trim() || !window.EspadaPhone.complete(this.state.phone) || !this.state.consent) {
             this.setState({ error: 'Укажите имя, полный номер телефона и согласие на обработку персональных данных.' });
             return;
           }
@@ -273,8 +274,8 @@ class Component extends DCLogic {
       presets: q.presets.map(v => ({
         t: v + ' м²',
         go: () => this.setState({ area: v }),
-        css: 'border:1px solid ' + (area === v ? '#00AD9F' : '#e2e2e2') + ';background:'
-          + (area === v ? '#00AD9F' : 'transparent') + ';color:' + (area === v ? '#fff' : '#5c5c5c')
+        css: 'border:1px solid ' + (area === v ? 'var(--c-brand)' : '#e2e2e2') + ';background:'
+          + (area === v ? 'var(--c-brand)' : 'transparent') + ';color:' + (area === v ? '#fff' : '#5c5c5c')
           + ';border-radius:5px;padding:9px 14px;font-size:16px;font-weight:600;transition:all .15s',
       })),
 
